@@ -1,0 +1,137 @@
+{
+  "SW": [],
+  "OR": [],
+  "GI": [],
+  "AH": [],
+  "BK": [],
+  "RA": [],
+  "TH": [
+    {
+      "date": "2026-12-02",
+      "type": "planning-team",
+      "label": "צוות תכנון",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2026-12-14",
+      "type": "milestone-approval",
+      "label": "אישור אבן דרך - הצעות לשיפור הניידות",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2026-12-29",
+      "type": "planning-team",
+      "label": "צוות תכנון",
+      "source": "calendar",
+      "note": ""
+    }
+  ],
+  "ZB": [
+    {
+      "date": "2026-12-08",
+      "type": "milestone-approval",
+      "label": "אבן דרך - המלצות ופרויקטים",
+      "source": "calendar",
+      "note": ""
+    }
+  ],
+  "PN": [],
+  "TA": [
+    {
+      "date": "2026-12-20",
+      "type": "round-table",
+      "label": "שולחן עגול מתכלל",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2026-12-22",
+      "type": "round-table",
+      "label": "שולחן עגול נוף ושטחים פתוחים",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2027-01-05",
+      "type": "round-table",
+      "label": "שולחן עגול תחבורה",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2027-01-26",
+      "type": "round-table",
+      "label": "שולחן עגול נוף ושטחים פתוחים",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2027-02-02",
+      "type": "round-table",
+      "label": "שולחן עגול תחבורה",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2027-02-23",
+      "type": "round-table",
+      "label": "שולחן עגול נוף ושטחים פתוחים",
+      "source": "calendar",
+      "note": ""
+    }
+  ],
+  "GZ": [
+    {
+      "date": "2026-12-02",
+      "type": "planning-team",
+      "label": "צוות תכנון חודשי",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2026-12-08",
+      "type": "work-meeting",
+      "label": "צוות עבודה דו-שבועי",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2026-12-22",
+      "type": "work-meeting",
+      "label": "צוות עבודה דו-שבועי",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2027-01-05",
+      "type": "work-meeting",
+      "label": "צוות עבודה דו-שבועי",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2027-01-06",
+      "type": "planning-team",
+      "label": "צוות תכנון חודשי",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2027-02-03",
+      "type": "planning-team",
+      "label": "צוות תכנון חודשי",
+      "source": "calendar",
+      "note": ""
+    },
+    {
+      "date": "2027-03-03",
+      "type": "planning-team",
+      "label": "צוות תכנון חודשי",
+      "source": "calendar",
+      "note": ""
+    }
+  ],
+  "FI": []
+}

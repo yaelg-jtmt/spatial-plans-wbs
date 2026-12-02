@@ -18,11 +18,18 @@ export default function App() {
   const [plans, setPlans] = useState([]);
   const [template, setTemplate] = useState([]);
   const [gantt, setGantt] = useState(null);
+  const [monitoring, setMonitoring] = useState({});
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    Promise.all(["plans", "wbs-template", "gantt"].map((n) => fetch(`${BASE}data/${n}.json`).then((r) => r.json())))
-      .then(([p, t, g]) => { setPlans(p); setTemplate(t); setGantt(g); })
+    Promise.all(["plans", "wbs-template", "gantt", "monitoring"].map((n) => fetch(`${BASE}data/${n}.json`).then((r) => r.json())))
+      .then(([p, t, g, m]) => { setPlans(p); setTemplate(t); setGantt(g);
+        try {
+          const saved = localStorage.getItem("spatial-plans-monitoring-v2");
+          setMonitoring(saved ? JSON.parse(saved) : m);
+        } catch {
+          setMonitoring(m);
+        } })
       .catch((e) => setError(String(e)));
   }, []);
 
@@ -75,7 +82,7 @@ export default function App() {
         ) : path === "/wbs" ? (
           <Wbs plans={plans} plan={plan} setPlan={setPlan} template={template} gantt={gantt} go={go} workMode={workMode} />
         ) : path === "/gantt" ? (
-          <Gantt plans={plans} plan={plan} setPlan={setPlan} gantt={gantt} template={template} />
+          <Gantt plans={plans} plan={plan} setPlan={setPlan} gantt={gantt} template={template} monitoring={monitoring} setMonitoring={setMonitoring} workMode={workMode} />
         ) : (
           <Portfolio plans={plans} setPlan={setPlan} go={go} template={template} />
         )}
