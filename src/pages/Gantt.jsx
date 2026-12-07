@@ -625,7 +625,7 @@ export default function Gantt({ plans, plan, setPlan, gantt, template, monitorin
           }}
         >
           <div
-            className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-2xl"
+            className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl bg-white p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-start justify-between gap-4">
@@ -636,7 +636,22 @@ export default function Gantt({ plans, plan, setPlan, gantt, template, monitorin
                 </div>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
+<button type="button"
+onClick={() => {
+  const data = localStorage.getItem("spatial-plans-monitoring-v2");
+  if (!data) { alert("לא נמצאו נתונים מקומיים"); return; }
+  const blob = new Blob([data], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "monitoring-backup.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}}
+className="rounded-lg border bg-blue-50 px-3 py-1 text-sm">
+ייצוא כל הניטור
+</button>
                 {workMode && (
                   <button
                     type="button"
@@ -671,7 +686,7 @@ export default function Gantt({ plans, plan, setPlan, gantt, template, monitorin
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto">
               {workMode && editingMonitoring?.index === -1 && (
                 <div className="rounded-xl border-2 border-blue-200 bg-blue-50 p-4">
                   <div className="mb-3 font-bold">אירוע חדש</div>
