@@ -670,6 +670,48 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		}
 	}
 
+
+/* centered project dialog override */
+.stage.open {
+  grid-template-columns: minmax(0,1fr) 0;
+}
+
+.stage .panel {
+  display: none;
+}
+
+.stage.open .panel {
+  display: flex;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  inset-inline-start: auto;
+  width: min(760px, 92vw);
+  height: min(700px, 85vh);
+  max-height: 85vh;
+  transform: translate(-50%, -50%);
+  z-index: 1200;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .stage.open .panel {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: 94vw;
+    height: 85vh;
+    transform: translate(-50%, -50%);
+  }
+}
+
 </style>
 <style>
 :root{

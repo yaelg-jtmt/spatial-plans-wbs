@@ -109,9 +109,9 @@ export default function Portfolio({ plans, setPlan, go, template }) {
       </div>
 
       {drawerPlan && (
-        <div className="fixed inset-0 z-50 flex">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-slate-900/30" onClick={() => setDrawer(null)} />
-          <aside className="relative mr-auto h-full w-[min(560px,100%)] overflow-auto bg-white p-6 shadow-2xl">
+          <aside className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
             <button className="float-left text-2xl" onClick={() => setDrawer(null)}>×</button>
             <h2 className="text-xl font-bold">{drawerPlan.name}</h2>
             <div className="mt-3 rounded-xl border p-4 text-sm">
