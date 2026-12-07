@@ -77,7 +77,7 @@ test("החלה: אותו עדכון פעמיים לא משנה כלום (איד�
   assert.equal(b.changes.length, 0); assert.deepEqual(b.status, a.status); assert.deepEqual(b.plans, a.plans);
 });
 test("החלה: null בשורה מוחק את העדכון, ותכנית בלי שורות לא נשארת ריקה", () => {
-  const a = run({ date: "2026-12-01", plans: { TA: { rows: { "2.1": { status: "הושלם" } } } } });
+  const a = run({ date: "2026-12-01", plans: { TA: { rows: { "2.1": { status: "הושלם" } } } } }, { updated: null, plans: {} });
   const b = run({ date: "2026-12-08", plans: { TA: { rows: { "2.1": null } } } }, a.status, a.plans);
   assert.deepEqual(b.errors, []); assert.deepEqual(b.status.plans, {}); assert.equal(b.status.updated, "2026-12-08");
 });
