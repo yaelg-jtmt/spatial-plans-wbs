@@ -64,7 +64,7 @@ test("ייצוא → החלה: הקובץ שמייצא האתר מתקבל כמ�
 // ---------- החלת עדכון ----------
 test("החלה: שדות תכנית נכנסים ל-plans, שורות ל-wbs-status, התאריך נרשם, והמקור לא משתנה", () => {
   const snap = JSON.stringify([plans, status]);
-  const r = run({ date: "2026-12-01", plans: { TA: { progress: 58, blocker: "ממתינים לאישור", next: "לקיים Decision Gate", rows: { "2.1": { status: "הושלם", note: "x" } } } } });
+  const r = run({ date: "2026-12-01", plans: { TA: { progress: 58, blocker: "ממתינים לאישור", next: "לקיים Decision Gate", rows: { "2.1": { status: "הושלם", note: "x" } } } } }, { updated: null, plans: {} });
   assert.deepEqual(r.errors, []);
   const ta = r.plans.find((p) => p.id === "TA"); assert.deepEqual([ta.progress, ta.blocker, ta.next], [58, "ממתינים לאישור", "לקיים Decision Gate"]);
   assert.equal(r.status.updated, "2026-12-01"); assert.deepEqual(r.status.plans.TA.rows["2.1"], { status: "הושלם", note: "x", updated: T("12-01") });
