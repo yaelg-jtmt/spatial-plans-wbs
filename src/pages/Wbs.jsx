@@ -20,8 +20,10 @@ export default function Wbs({ plans, plan, setPlan, template, gantt, go, workMod
       .then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.plans) setWeekly(j); }).catch(() => {});
   }, []);
   const baseRows = useMemo(() => (weekly.plans[plan] && weekly.plans[plan].rows) || {}, [weekly, plan]);
-  const { state, local, pending, setMany, clearRow, setVersionB, reset } = useWbsState(plan, baseRows);
+  const { state, local, pending, setMany, clearRow, setVersionB, reset, ready, saveError } = useWbsState(plan, baseRows);
   const versionB = state.versionB;
+  workMode = workMode && ready && !saveError;
+  // Shared state must finish loading before editing is allowed.
 
   const [filter, setFilter] = useState("all");
   const [owner, setOwner] = useState("all");

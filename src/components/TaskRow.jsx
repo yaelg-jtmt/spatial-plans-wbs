@@ -51,10 +51,10 @@ export default function TaskRow({ r, open, onToggle, onPatch, onClear, onGoTo, r
         </td>
         <td className="min-w-[180px] p-2">{workMode
   ? <Select label={L("החלטה")} value={r.decision} options={DECISIONS} onChange={(v) => onPatch(r.id, { decision: v })} />
-  : <span>{r.decision || "—"}</span>} : <span>{r.decision || "—"}</span>}</td>
+  : <span>{r.decision || "—"}</span>}</td>
         <td className="min-w-[150px] p-2">{workMode
   ? <Select label={L("אחראי")} value={r.owner} options={optionsWith(OWNERS, r.owner)} onChange={(v) => onPatch(r.id, { owner: v })} />
-  : <span>{r.owner || "—"}</span>} : <span>{r.owner || "—"}</span>}</td>
+  : <span>{r.owner || "—"}</span>}</td>
         <td className="min-w-[200px] p-3 text-sm text-slate-700">{r.next}</td>
         <td className="p-2">
           <button type="button" aria-expanded={open} aria-controls={`detail-${r.id}`} aria-label={L(open ? "סגירת פרטים של" : "פתיחת פרטים של")} onClick={() => onToggle(r.id)} className="rounded-lg border bg-white px-2 py-1 text-xs hover:bg-slate-50">{open ? "▴ פחות" : "▾ פרטים"}</button>
@@ -80,18 +80,18 @@ export default function TaskRow({ r, open, onToggle, onPatch, onClear, onGoTo, r
                 <label className="block text-sm"><span className="mb-1 block font-bold">סוג המשימה</span>
                   {workMode
   ? <Select label={L("סוג משימה")} value={r.requirement} options={optionsWith(REQUIREMENTS, r.requirement)} onChange={(v) => onPatch(r.id, { requirement: v })} />
-  : <span>{r.requirement}</span>} : <span>{r.requirement}</span>}
+  : <span>{r.requirement}</span>}
                 </label>
                 <p className="text-sm"><b>תוצר מצופה: </b>{r.deliverable}</p>
                 <div><span className="mb-1 block text-sm font-bold">משויך לתוצר</span>{workMode
   ? <ProductAssignment label={r.id} values={r.products} onChange={(v) => onPatch(r.id, { products: v })} />
-  : <span className="text-sm">{r.products?.length ? r.products.join(", ") : "לא שויך"}</span>} : <span className="text-sm">{r.products?.length ? r.products.join(", ") : "לא שויך"}</span>}</div>
+  : <span className="text-sm">{r.products?.length ? r.products.join(", ") : "לא שויך"}</span>}</div>
               </div>
               <div className="space-y-2">
                 <label className="block text-sm"><span className="mb-1 block font-bold">{r.status === "מעוכב" ? "חסם / סיבת העיכוב" : "הערה: מה קורה במשימה"}</span>
                   {workMode
   ? <textarea aria-label={L("הערה")} value={r.note} onChange={(e) => onPatch(r.id, { note: e.target.value })} rows={3} className="w-full rounded-lg border border-slate-200 bg-white p-2" placeholder="למשל: ממתינים לתחזית מהיועץ, צפוי בשבוע הבא" />
-  : <p className="rounded-lg bg-white p-2 text-sm">{r.note || "אין הערה"}</p>} : <p className="rounded-lg bg-white p-2 text-sm">{r.note || "אין הערה"}</p>}
+  : <p className="rounded-lg bg-white p-2 text-sm">{r.note || "אין הערה"}</p>}
                 </label>
                 <div className="text-xs text-slate-500">לוח זמנים בגאנט (תכנון ראשוני):</div>
                 {bars ? <MiniGantt bars={bars} total={total} state={r.state} /> : <div className="text-xs text-slate-400">{undatedText}</div>}

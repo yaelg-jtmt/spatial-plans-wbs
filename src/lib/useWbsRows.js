@@ -1,38 +1,30 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-
-// ההחלטות נשמרות לכל תכנית בנפרד ב-localStorage של הדפדפן.
-// שימו לב: זה לא משותף בין משתמשים. לשיתוף אמיתי נדרש שרת/SharePoint List.
-export function useWbsRows(planId, template) {
-  const key = `spatial-hub:wbs:v1:${planId}`;
-  const [overrides, setOverrides] = useState({});
-
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { readShared, writeShared } from "./sharedStore.js";
+import { supabase } from "./supabase.js";
+export function useWbsRows(planId,template) {
+  const [overrides,setOverrides] = useState({});
+  const [ready,setReady] = useState(false);
+  const [saveError,setSaveError] = useState("");
+  const current = useRef({});
+  const queue = useRef(Promise.resolve());
   useEffect(() => {
-    try {
-      setOverrides(JSON.parse(localStorage.getItem(key) || "{}"));
-    } catch {
-      setOverrides({});
-    }
-  }, [key]);
-
-  const rows = useMemo(
-    () => template.map((r) => ({ ...r, ...(overrides[r.id] || {}) })),
-    [template, overrides]
-  );
-
-  const update = useCallback(
-    (id, field, value) =>
-      setOverrides((o) => {
-        const next = { ...o, [id]: { ...(o[id] || {}), [field]: value } };
-        localStorage.setItem(key, JSON.stringify(next));
-        return next;
-      }),
-    [key]
-  );
-
-  const reset = useCallback(() => {
-    localStorage.removeItem(key);
-    setOverrides({});
-  }, [key]);
-
-  return { rows, update, reset };
+    let active = true;
+    setReady(false);
+    supabase.auth.getSession().then(async ({data}) => {
+      const saved = (await readShared(planId,"rows_v1") ?? {});
+      if(active) {current.current=saved;setOverrides(saved);setReady(true);setSaveError("");}
+    }).catch(e => {if(active)setSaveError(e.message);});
+    return () => {active=false;};
+  },[planId]);
+  const persist = useCallback(next => {
+    if(!ready) {setSaveError("הנתונים עדיין נטענים");return;}
+    current.current=next;setOverrides(next);
+    queue.current=queue.current.catch(()=>{}).then(()=>writeShared(planId,"rows_v1",next))
+      .then(()=>setSaveError(""))
+      .catch(e=>{setSaveError(e.message);alert(`השמירה המשותפת נכשלה: ${e.message}`);});
+  },[planId,ready]);
+  const rows=useMemo(()=>template.map(r=>({...r,...(overrides[r.id]??{})})),[template,overrides]);
+  const update=useCallback((id,field,value)=>persist({...current.current,[id]:{...(current.current[id]??{}),[field]:value}}),[persist]);
+  const reset=useCallback(()=>persist({}),[persist]);
+  return {rows,update,reset,ready,saveError};
 }

@@ -1,3 +1,4 @@
+import { addMonitoringEvent, updateMonitoringEvent, deleteMonitoringEvent } from "../lib/monitoringApi.js";
 import { useMemo, useState } from "react";
 import PlanPicker from "../components/PlanPicker.jsx";
 import { readState } from "../lib/useWbsState.js";
@@ -786,7 +787,7 @@ className="rounded-lg border bg-blue-50 px-3 py-1 text-sm">
                           !editingMonitoring.event.label.trim() ||
                           !editingMonitoring.event.date
                         }
-                        onClick={() => {
+                        onClick={async () => {
                           const planId = selectedMonitoring.planId;
                           const newEvent = {
                             ...editingMonitoring.event,
@@ -794,9 +795,12 @@ className="rounded-lg border bg-blue-50 px-3 py-1 text-sm">
                             source: "manual"
                           };
 
+                          let savedEvent;
+                          try { savedEvent = await addMonitoringEvent(planId, newEvent); }
+                          catch (e) { alert(`שמירת האירוע נכשלה: ${e.message}`); return; }
                           const nextPlanEvents = [
                             ...(monitoring?.[planId] || []),
-                            newEvent
+                            savedEvent
                           ].sort((a, b) => a.date.localeCompare(b.date));
 
                           const nextMonitoring = {
@@ -805,14 +809,11 @@ className="rounded-lg border bg-blue-50 px-3 py-1 text-sm">
                           };
 
                           setMonitoring(nextMonitoring);
-                          localStorage.setItem(
-                            "spatial-plans-monitoring-v2",
-                            JSON.stringify(nextMonitoring)
-                          );
+                          // Supabase is authoritative; do not write a competing browser copy.
 
                           setSelectedMonitoring((current) => ({
                             ...current,
-                            events: [...current.events, newEvent].sort(
+                            events: [...current.events, savedEvent].sort(
                               (a, b) => a.date.localeCompare(b.date)
                             )
                           }));
@@ -853,17 +854,17 @@ className="rounded-lg border bg-blue-50 px-3 py-1 text-sm">
 
                         <button
                           type="button"
-                          onClick={() => {
+                          onClick={async () => {
                             if (!window.confirm(`למחוק את "${event.label}"?`)) return;
 
                             const planId = selectedMonitoring.planId;
+                            try { await deleteMonitoringEvent(event.id); }
+                            catch (e) { alert(`מחיקת האירוע נכשלה: ${e.message}`); return; }
 
                             const nextPlanEvents = (monitoring?.[planId] || [])
                               .filter((item) =>
                                 !(
-                                  item.date === event.date &&
-                                  item.label === event.label &&
-                                  item.type === event.type
+                                  item.id === event.id
                                 )
                               );
 
@@ -874,10 +875,7 @@ className="rounded-lg border bg-blue-50 px-3 py-1 text-sm">
 
                             setMonitoring(nextMonitoring);
 
-                            localStorage.setItem(
-                              "spatial-plans-monitoring-v2",
-                              JSON.stringify(nextMonitoring)
-                            );
+                            // Saved to Supabase above; no localStorage write.
 
                             setSelectedMonitoring((current) => ({
                               ...current,
@@ -1019,7 +1017,7 @@ className="rounded-lg border bg-blue-50 px-3 py-1 text-sm">
 
                         <button
                           type="button"
-                          onClick={() => {
+                          onClick={async () => {
                             const planId = selectedMonitoring.planId;
                             const original = selectedMonitoring.events[index];
                             const edited = {
@@ -1027,12 +1025,13 @@ className="rounded-lg border bg-blue-50 px-3 py-1 text-sm">
                               source: editingMonitoring.event.source || "manual"
                             };
 
+                            let savedEdit;
+                            try { savedEdit = await updateMonitoringEvent(original.id, planId, edited); }
+                            catch (e) { alert(`עריכת האירוע נכשלה: ${e.message}`); return; }
                             const nextPlanEvents = (monitoring?.[planId] || [])
                               .map((item) =>
-                                item.date === original.date &&
-                                item.label === original.label &&
-                                item.type === original.type
-                                  ? edited
+                                item.id === original.id
+                                  ? savedEdit
                                   : item
                               )
                               .sort((a, b) => a.date.localeCompare(b.date));
@@ -1043,16 +1042,13 @@ className="rounded-lg border bg-blue-50 px-3 py-1 text-sm">
                             };
 
                             setMonitoring(nextMonitoring);
-                            localStorage.setItem(
-                              "spatial-plans-monitoring-v2",
-                              JSON.stringify(nextMonitoring)
-                            );
+                            // Saved to Supabase above; no localStorage write.
 
                             setSelectedMonitoring((current) => ({
                               ...current,
                               events: current.events
                                 .map((item, itemIndex) =>
-                                  itemIndex === index ? edited : item
+                                  itemIndex === index ? savedEdit : item
                                 )
                                 .sort((a, b) => a.date.localeCompare(b.date))
                             }));

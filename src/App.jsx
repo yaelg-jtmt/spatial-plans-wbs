@@ -4,6 +4,9 @@ import Portfolio from "./pages/Portfolio.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Wbs from "./pages/Wbs.jsx";
 import Gantt from "./pages/Gantt.jsx";
+import Login from "./components/Login.jsx";
+import { supabase } from "./lib/supabase.js";
+import { loadMonitoringEvents } from "./lib/monitoringApi.js";
 
 const BASE = import.meta.env.BASE_URL;
 const tabs = [
@@ -20,24 +23,54 @@ export default function App() {
   const [gantt, setGantt] = useState(null);
   const [monitoring, setMonitoring] = useState({});
   const [error, setError] = useState(null);
+  const [session, setSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [monitoringCheck, setMonitoringCheck] = useState(null);
+  useEffect(() => {
+    let active = true;
+    if (!session) { setMonitoringCheck(null); return () => { active = false; }; }
+    setMonitoringCheck({ status: "loading" });
+    loadMonitoringEvents().then(({ count, events }) => {
+      if (active) setMonitoring(events);
+      if (active) setMonitoringCheck({ status: "success", count });
+    }).catch((err) => {
+      if (active) setMonitoringCheck({ status: "error", message: err.message || String(err) });
+    });
+    return () => { active = false; };
+  }, [session?.user?.id]);
+  useEffect(() => {
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (active) { setSession(data.session); setAuthLoading(false); }
+    }).catch(() => { if (active) setAuthLoading(false); });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (active) { setSession(nextSession); setAuthLoading(false); }
+    });
+    return () => { active = false; subscription.unsubscribe(); };
+  }, []);
 
   useEffect(() => {
     Promise.all(["plans", "wbs-template", "gantt", "monitoring"].map((n) => fetch(`${BASE}data/${n}.json`).then((r) => r.json())))
       .then(([p, t, g, m]) => { setPlans(p); setTemplate(t); setGantt(g);
-        try {
-          const saved = localStorage.getItem("spatial-plans-monitoring-v2");
-          setMonitoring(saved ? JSON.parse(saved) : m);
-        } catch {
-          setMonitoring(m);
-        } })
+        setMonitoring(m); })
       .catch((e) => setError(String(e)));
   }, []);
+
+  useEffect(() => {
+    if (!plans.length) return;
+    let active = true;
+    loadMonitoringEvents().then(({ events }) => {
+      if (active) setMonitoring(events);
+    }).catch((e) => { if (active) setError(`Supabase: ${e.message}`); });
+    return () => { active = false; };
+  }, [session?.user?.id, plans.length]);
 
   if (error) return <div dir="rtl" className="p-6 text-red-700">שגיאה בטעינת הנתונים: {error}</div>;
   if (!plans.length || !gantt) return <div dir="rtl" className="p-6">טוען…</div>;
 
   const plan = plans.some((p) => p.id === params.plan) ? params.plan : plans[0].id;
-  const workMode = params.mode === "work";
+  const requestedWorkMode = params.mode === "work";
+  const workMode = requestedWorkMode && !!session && !authLoading;
   const routeParams = (id = plan) => ({ plan: id, ...(workMode ? { mode: "work" } : {}) });
   const setPlan = (id) => navigate(path, routeParams(id));
   const go = (to, id = plan) => navigate(to, routeParams(id));
@@ -62,13 +95,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigate(path, { plan, mode: "work" })}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium ${workMode ? "bg-blue-600 text-white shadow-sm" : "text-slate-600"}`}
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium ${requestedWorkMode ? "bg-blue-600 text-white shadow-sm" : "text-slate-600"}`}
               >
                 ✏️ עבודה
               </button>
             </div>
 
-            <nav className="flex gap-2">
+            {session && <button type="button" onClick={() => supabase.auth.signOut()} className="rounded-lg border px-3 py-1.5 text-sm">התנתקות</button>}
+          <nav className="flex gap-2">
               {tabs.map(([k, t]) => (
                 <button key={k} onClick={() => go(k)} className={`rounded-xl px-4 py-2 ${path === k ? "bg-blue-600 text-white" : "border bg-white"}`}>{t}</button>
               ))}
@@ -77,7 +111,18 @@ export default function App() {
         </div>
       </header>
       <main className="mx-auto max-w-[1600px] p-5">
-        {path === "/dashboard" ? (
+          {session && monitoringCheck && (
+            <div role="status" className="mb-4 rounded-lg border bg-white p-3 text-sm">
+              {monitoringCheck.status === "loading" ? "בודקת קריאה מ-Supabase…" :
+               monitoringCheck.status === "success" ? `בדיקת Supabase: התקבלו ${monitoringCheck.count} אירועים` :
+               `שגיאה בקריאה מ-Supabase: ${monitoringCheck.message}`}
+            </div>
+          )}
+        {requestedWorkMode && authLoading ? (
+          <div>בודקת התחברות…</div>
+        ) : requestedWorkMode && !session ? (
+          <Login onLogin={setSession} />
+        ) : path === "/dashboard" ? (
           <Dashboard plans={plans} plan={plan} setPlan={setPlan} />
         ) : path === "/wbs" ? (
           <Wbs plans={plans} plan={plan} setPlan={setPlan} template={template} gantt={gantt} go={go} workMode={workMode} />
