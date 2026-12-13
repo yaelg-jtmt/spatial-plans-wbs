@@ -54,3 +54,6 @@ export async function saveTask(task, patch) {
   if (patch.status && patch.status !== oldStatus) await logStatus("task", task.id, oldStatus, patch.status);
   return saved;
 }
+export async function deleteImplTask(task) {
+  await ok(await supabase.from("impl_tasks").delete().eq("id", task.id));
+}

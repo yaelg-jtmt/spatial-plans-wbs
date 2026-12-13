@@ -7,7 +7,7 @@ const PLAN_NAMES = {
   "24": "ארמון הנציב",
 };
 
-export default function ImplLinks({ readOnly = true }) {
+export default function ImplLinks({ readOnly = true, onTaskCreated }) {
   const [links, setLinks] = useState([]);
   const [groups, setGroups] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,7 +21,13 @@ export default function ImplLinks({ readOnly = true }) {
   const [unitsByPlan, setUnitsByPlan] = useState({});
   const [expanded, setExpanded] = useState({});
   const [busyId, setBusyId] = useState(null);
-
+  const [taskLink, setTaskLink] = useState(null);
+  const [taskTitle, setTaskTitle] = useState("");
+  const [taskDescription, setTaskDescription] = useState("");
+  const [taskTrack, setTaskTrack] = useState("internal");
+  const [consultantName, setConsultantName] = useState("");
+  const [taskDueDate, setTaskDueDate] = useState("");
+  const [savingTask, setSavingTask] = useState(false);
   async function reload() {
     setLoading(true);
     setError("");
@@ -72,7 +78,64 @@ export default function ImplLinks({ readOnly = true }) {
   useEffect(() => {
     reload();
   }, []);
-    async function decide(link, status) {
+
+      function openTaskForm(link, project, group) {
+    if (readOnly || link.link_status !== "approved") return;
+
+    setTaskLink({ link, project, group });
+    setTaskTitle("בדיקת הטמעה: " + project.project_name);
+    setTaskDescription(
+      "תב״ע " + group.pl_number + " · " + group.pl_name
+    );
+    setTaskTrack("internal");
+    setConsultantName("");
+    setTaskDueDate("");
+    setError("");
+  }
+
+  async function createManualTask() {
+    if (readOnly || !taskLink || savingTask) return;
+
+    if (!taskTitle.trim()) {
+      setError("יש להזין כותרת למשימה.");
+      return;
+    }
+
+    if (taskTrack === "consultant" && !consultantName.trim()) {
+      setError("יש להזין שם יועץ.");
+      return;
+    }
+
+    setSavingTask(true);
+    setError("");
+
+    try {
+      const { error: err } = await supabase
+        .from("impl_tasks")
+        .insert({
+          link_id: taskLink.link.id,
+          title: taskTitle.trim(),
+          description: taskDescription.trim() || null,
+          track: taskTrack,
+          consultant_name: taskTrack === "consultant"
+            ? consultantName.trim()
+            : null,
+          due_date: taskDueDate || null,
+          status: "open"
+        });
+
+      if (err) throw err;
+
+      setTaskLink(null);
+      await reload();
+      if (onTaskCreated) await onTaskCreated();
+    } catch (e) {
+      setError(e.message || String(e));
+    } finally {
+      setSavingTask(false);
+    }
+  }  
+  async function decide(link, status) {
     if (readOnly) return;
 
     setBusyId(link.id);
@@ -246,6 +309,16 @@ export default function ImplLinks({ readOnly = true }) {
                           {item.link?.link_status || "לא נמצא קישור"}
                         </div>
                       </div>
+                      {!readOnly && item.link?.link_status === "approved" && (
+  <button
+    type="button"
+    onClick={() => openTaskForm(item.link, item, group)}
+    className="rounded bg-blue-100 px-3 py-1 text-blue-800"
+  >
+  >
+    + צור משימת מעקב
+  </button>
+)}
                       {!readOnly && item.link && (
                         <div className="flex gap-2">
                           <button disabled={busyId === item.link.id}
@@ -268,6 +341,86 @@ export default function ImplLinks({ readOnly = true }) {
           );
         })}
       </div>
+      {taskLink && !readOnly && (
+  <div className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-xl max-h-[90vh] overflow-auto rounded-xl border bg-white p-5 shadow-2xl space-y-3">
+    <h3 className="font-bold">יצירת משימת מעקב</h3>
+
+    <p className="text-sm">
+      {taskLink.group.pl_number} · {taskLink.project.project_name}
+    </p>
+
+    <label className="block text-sm">
+      כותרת המשימה
+      <input
+        value={taskTitle}
+        onChange={e => setTaskTitle(e.target.value)}
+        className="mt-1 w-full rounded border p-2"
+      />
+    </label>
+
+    <label className="block text-sm">
+      תיאור הפעולה
+      <textarea
+        value={taskDescription}
+        onChange={e => setTaskDescription(e.target.value)}
+        className="mt-1 w-full rounded border p-2"
+      />
+    </label>
+
+    <label className="block text-sm">
+      מסלול טיפול
+      <select
+        value={taskTrack}
+        onChange={e => setTaskTrack(e.target.value)}
+        className="mt-1 w-full rounded border p-2"
+      >
+        <option value="internal">פנימי</option>
+        <option value="consultant">יועץ</option>
+      </select>
+    </label>
+
+    {taskTrack === "consultant" && (
+      <label className="block text-sm">
+        שם היועץ
+        <input
+          value={consultantName}
+          onChange={e => setConsultantName(e.target.value)}
+          className="mt-1 w-full rounded border p-2"
+        />
+      </label>
+    )}
+
+    <label className="block text-sm">
+      תאריך יעד
+      <input
+        type="date"
+        value={taskDueDate}
+        onChange={e => setTaskDueDate(e.target.value)}
+        className="mt-1 rounded border p-2"
+      />
+    </label>
+
+    <div className="flex gap-2">
+      <button
+        type="button"
+        disabled={savingTask}
+        onClick={createManualTask}
+        className="rounded bg-blue-700 px-4 py-2 text-white"
+      >
+        {savingTask ? "שומר…" : "צור משימה"}
+      </button>
+
+      <button
+        type="button"
+        disabled={savingTask}
+        onClick={() => setTaskLink(null)}
+        className="rounded border px-4 py-2"
+      >
+        ביטול
+      </button>
+    </div>
+ </div>
+)}
     </section>
   );
 }

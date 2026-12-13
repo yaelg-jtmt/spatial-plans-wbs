@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import ImplAlerts from "../components/ImplAlerts.jsx";
 import ImplTasks from "../components/ImplTasks.jsx";
 import ImplLinks from "../components/ImplLinks.jsx";
-import { loadImplData, createTaskFromAlert, setAlertStatus, saveTask, isOverdue } from "../lib/implApi.js";
+import ImplTabaBaseline from "../components/ImplTabaBaseline.jsx";
+import { loadImplData, createTaskFromAlert, setAlertStatus, saveTask, deleteImplTask, isOverdue } from "../lib/implApi.js";
 
 export default function Implementation({ workMode }) {
   const [data, setData] = useState(null);
@@ -36,8 +37,9 @@ export default function Implementation({ workMode }) {
       </div>
       <ImplAlerts readOnly={!workMode} alerts={data.alerts} tabas={data.tabas} taskAlertIds={new Set(data.tasks.map((t) => t.alert_id).filter(Boolean))} busyId={busyId}
         onToTask={run((a) => a.id, createTaskFromAlert)} onClose={run((a) => a.id, (a, note) => setAlertStatus(a, "closed", note))} />
-      <ImplLinks readOnly={!workMode} />
- <ImplTasks readOnly={!workMode} tasks={data.tasks} busyId={busyId} onSave={run((t) => t.id, saveTask)} />
+      <ImplTabaBaseline />
+ <ImplLinks readOnly={!workMode} onTaskCreated={reload} />
+ <ImplTasks readOnly={!workMode} tasks={data.tasks} busyId={busyId} onSave={run((t) => t.id, saveTask)} onDelete={run((t) => t.id, deleteImplTask)} />
     </div>
   );
 }

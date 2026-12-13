@@ -4,7 +4,7 @@ import { TASK_STATUS, OUTCOME, isOverdue } from "../lib/implApi.js";
 const FIELDS = ["status", "outcome", "track", "consultant_name", "sent_date", "expected_return_date", "due_date", "doc_url", "notes"];
 const norm = (v) => (v === "" || v === undefined ? null : v);
 
-function Row({ task, busy, onSave, readOnly }) {
+function Row({ task, busy, onSave, onDelete, readOnly }) {
   const [open, setOpen] = useState(false);
   const [d, setD] = useState({});
   const val = (k) => (k in d ? d[k] : task[k]) ?? "";
@@ -31,6 +31,20 @@ function Row({ task, busy, onSave, readOnly }) {
           </div>
         </div>
         {!readOnly && <button type="button" onClick={() => setOpen(!open)} className="rounded-lg border px-3 py-1.5 text-sm">{open ? "סגירה" : "עדכון"}</button>}
+        {!readOnly && (
+  <button
+    type="button"
+    disabled={busy}
+    onClick={() => {
+      if (window.confirm("להסיר את משימת המעקב? הפעולה אינה ניתנת לביטול.")) {
+        onDelete(task);
+      }
+    }}
+    className="rounded-lg border border-red-300 px-3 py-1.5 text-sm text-red-700"
+  >
+    הסר משימה
+  </button>
+)}
       </div>
       {open && !readOnly && (
         <div className="mt-3 grid gap-3 rounded-lg bg-slate-50 p-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -57,7 +71,7 @@ function Row({ task, busy, onSave, readOnly }) {
     </li>
   );
 }
-export default function ImplTasks({ tasks, busyId, onSave, readOnly }) {
+export default function ImplTasks({ tasks, busyId, onSave, onDelete, readOnly }) {
   const [all, setAll] = useState(false);
   const list = tasks.filter((t) => all || t.status !== "done");
   return (
@@ -68,7 +82,8 @@ export default function ImplTasks({ tasks, busyId, onSave, readOnly }) {
         <span className="text-sm text-slate-500">{list.length} משימות</span>
       </div>
       {list.length === 0 && <div className="py-6 text-center text-slate-500">אין משימות להצגה.</div>}
-      <ul className="divide-y">{list.map((t) => <Row key={t.id} task={t} busy={busyId === t.id} onSave={onSave} readOnly={readOnly} />)}</ul>
-    </section>
+      <ul className="divide-y">{list.map((t) => <Row key={t.id} task={t} busy={busyId === t.id} onSave={onSave} onDelete={onDelete} readOnly={readOnly} />)}</ul>
+ </section>
+
   );
 }
