@@ -76,6 +76,39 @@ async function sb(path, opts) {
   return r;
 }
 
+const STATUS_FIELDS = ['station_desc', 'internet_short_status'];
+const OTHER_FIELDS = ['pl_name', 'authority', 'units_delta', 'depositing_date', 'last_deposit_date', 'advertise_date', 'open_date'];
+const norm = v => (v === null || v === undefined ? '' : String(v));
+const MAX_CHANGES = Number(process.env.MAX_CHANGES || 500);
+
+async function loadExisting() {
+  const out = [];
+  for (let off = 0; ; off += 1000) {
+    const r = await sb('impl_tabas?select=*&order=pl_number&limit=1000&offset=' + off, { method: 'GET' });
+    const page = await r.json();
+    out.push(...page);
+    if (page.length < 1000) break;
+  }
+  return out;
+}
+
+function diff(existing, rows) {
+  const old = new Map(existing.map(r => [r.pl_number, r]));
+  const cur = new Map(rows.map(r => [r.pl_number, r]));
+  const events = [];
+  const ev = (pl, type, field, o, n) => events.push({ pl_number: pl, change_type: type, field_name: field, old_value: o, new_value: n });
+  for (const [pl, n] of cur) {
+    const o = old.get(pl);
+    if (!o) { ev(pl, 'new', null, null, n.station_desc); continue; }
+    if (o.is_missing) ev(pl, 'field_changed', 'is_missing', 'true', 'false');
+    for (const f of STATUS_FIELDS) if (norm(o[f]) !== norm(n[f])) ev(pl, 'status_changed', f, norm(o[f]) || null, norm(n[f]) || null);
+    for (const f of OTHER_FIELDS) if (norm(o[f]) !== norm(n[f])) ev(pl, 'field_changed', f, norm(o[f]) || null, norm(n[f]) || null);
+  }
+  const gone = [];
+  for (const [pl, o] of old) if (!cur.has(pl) && !o.is_missing) { ev(pl, 'missing', null, o.station_desc, null); gone.push({ ...o, is_missing: true }); }
+  return { events, gone };
+}
+
 const spaces = JSON.parse(fs.readFileSync('data/xp-spaces.json', 'utf8'));
 const ids = await collectIds(spaces);
 console.log('unique objectIds:', ids.length);
@@ -87,11 +120,38 @@ for (const a of attrs) { const row = toRow(a, now); if (!row.pl_number) { skippe
 const rows = [...byNum.values()];
 console.log('rows:', rows.length, 'skipped without pl_number:', skipped, 'duplicates merged:', attrs.length - skipped - rows.length);
 
-if (DRY) { console.log('DRY_RUN sample:', JSON.stringify(rows.slice(0, 2))); process.exit(0); }
+const canCompare = !!(SB_URL && SB_KEY);
+if (DRY && !canCompare) { console.log('DRY_RUN sample:', JSON.stringify(rows.slice(0, 2))); process.exit(0); }
+
+const existing = await loadExisting();
+console.log('existing rows in impl_tabas:', existing.length);
+
+let events = [], gone = [];
+if (existing.length === 0) console.log('First load (baseline): no change events created.');
+else {
+  if (rows.length < existing.length * 0.9) throw new Error('Pulled rows (' + rows.length + ') are under 90% of existing (' + existing.length + '). Aborting without writing.');
+  ({ events, gone } = diff(existing, rows));
+  const by = {};
+  events.forEach(e => { const k = e.change_type + (e.field_name ? ':' + e.field_name : ''); by[k] = (by[k] || 0) + 1; });
+  console.log('change events:', events.length, JSON.stringify(by));
+  if (events.length > MAX_CHANGES) throw new Error('Too many changes (' + events.length + ' > ' + MAX_CHANGES + '). Aborting without writing.');
+  events.slice(0, 5).forEach(e => console.log(' sample:', JSON.stringify(e)));
+}
+
+if (DRY) { console.log('DRY_RUN: nothing written.'); process.exit(0); }
+
+for (let i = 0; i < events.length; i += 500) {
+  await sb('impl_change_events', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(events.slice(i, i + 500)) });
+}
+if (events.length) console.log('events written:', events.length);
 
 for (let i = 0; i < rows.length; i += 500) {
   await sb('impl_tabas?on_conflict=pl_number', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows.slice(i, i + 500)) });
   console.log('upserted', Math.min(i + 500, rows.length), '/', rows.length);
 }
+for (let i = 0; i < gone.length; i += 500) {
+  await sb('impl_tabas?on_conflict=pl_number', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(gone.slice(i, i + 500)) });
+}
+if (gone.length) console.log('marked missing:', gone.length);
 const c = await sb('impl_tabas?select=pl_number', { method: 'HEAD', headers: { Prefer: 'count=exact' } });
 console.log('rows in impl_tabas:', c.headers.get('content-range'));
