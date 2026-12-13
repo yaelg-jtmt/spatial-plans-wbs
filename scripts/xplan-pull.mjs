@@ -109,6 +109,30 @@ function diff(existing, rows) {
   return { events, gone };
 }
 
+const plusDays = n => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+
+function buildAlerts(events, nameOf, linked) {
+  const alerts = [];
+  const statusByPl = new Map();
+  for (const e of events) {
+    const pl = e.pl_number, nm = nameOf(pl) ? ' - ' + nameOf(pl) : '';
+    if (e.change_type === 'new') alerts.push({ ev: e, kind: 'risk', alert_type: 'new_taba', severity: 'medium', pl_number: pl, title: 'תב״ע חדשה בתחום התכניות: ' + pl + nm });
+    else if (e.change_type === 'missing') alerts.push({ ev: e, kind: 'risk', alert_type: 'taba_missing', severity: 'high', pl_number: pl, title: 'תב״ע נעלמה מהנתונים: ' + pl + nm });
+    else if (e.change_type === 'status_changed') {
+      const prev = statusByPl.get(pl);
+      if (!prev || (e.field_name === 'station_desc' && prev.field_name !== 'station_desc')) statusByPl.set(pl, e);
+    }
+  }
+  for (const [pl, e] of statusByPl) {
+    const nm = nameOf(pl) ? ' - ' + nameOf(pl) : '';
+    alerts.push({ ev: e, kind: 'risk', alert_type: 'status_changed', severity: linked.has(pl) ? 'high' : 'medium', pl_number: pl,
+      title: 'שינוי סטטוס בתב״ע ' + pl + nm + ': ' + (e.old_value || '-') + ' <- ' + (e.new_value || '-') });
+  }
+  return alerts;
+}
+
+const evKey = e => e.pl_number + '|' + e.change_type + '|' + (e.field_name || '');
+
 const spaces = JSON.parse(fs.readFileSync('data/xp-spaces.json', 'utf8'));
 const ids = await collectIds(spaces);
 console.log('unique objectIds:', ids.length);
@@ -133,25 +157,4 @@ else {
   ({ events, gone } = diff(existing, rows));
   const by = {};
   events.forEach(e => { const k = e.change_type + (e.field_name ? ':' + e.field_name : ''); by[k] = (by[k] || 0) + 1; });
-  console.log('change events:', events.length, JSON.stringify(by));
-  if (events.length > MAX_CHANGES) throw new Error('Too many changes (' + events.length + ' > ' + MAX_CHANGES + '). Aborting without writing.');
-  events.slice(0, 5).forEach(e => console.log(' sample:', JSON.stringify(e)));
-}
-
-if (DRY) { console.log('DRY_RUN: nothing written.'); process.exit(0); }
-
-for (let i = 0; i < events.length; i += 500) {
-  await sb('impl_change_events', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(events.slice(i, i + 500)) });
-}
-if (events.length) console.log('events written:', events.length);
-
-for (let i = 0; i < rows.length; i += 500) {
-  await sb('impl_tabas?on_conflict=pl_number', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows.slice(i, i + 500)) });
-  console.log('upserted', Math.min(i + 500, rows.length), '/', rows.length);
-}
-for (let i = 0; i < gone.length; i += 500) {
-  await sb('impl_tabas?on_conflict=pl_number', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(gone.slice(i, i + 500)) });
-}
-if (gone.length) console.log('marked missing:', gone.length);
-const c = await sb('impl_tabas?select=pl_number', { method: 'HEAD', headers: { Prefer: 'count=exact' } });
-console.log('rows in impl_tabas:', c.headers.get('content-range'));
+  console.log('change events:', events.length
