@@ -5,7 +5,7 @@ const SEV = { high: ["גבוהה", "bg-red-100 text-red-800"], medium: ["בינ�
 const KIND = { risk: "סיכון", opportunity: "הזדמנות" };
 const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : null);
 
-export default function ImplAlerts({ alerts, tabas, taskAlertIds, busyId, onToTask, onClose }) {
+export default function ImplAlerts({ alerts, tabas, taskAlertIds, busyId, onToTask, onClose, readOnly }) {
   const [st, setSt] = useState("new");
   const [sev, setSev] = useState("all");
   const list = alerts.filter((a) => (st === "all" || a.status === st) && (sev === "all" || a.severity === sev));
@@ -51,7 +51,7 @@ export default function ImplAlerts({ alerts, tabas, taskAlertIds, busyId, onToTa
                 {a.note && <div className="text-xs text-slate-600">הערה: {a.note}</div>}
                 {url && <a href={url} target="_blank" rel="noreferrer" className="text-xs text-blue-700 underline">פתיחה באתר מנהל התכנון</a>}
               </div>
- {a.status === "new" && (
+ {a.status === "new" && !readOnly && (
                 <div className="flex gap-2">
                   {taskAlertIds.has(a.id)
                     ? <span className="self-center text-sm text-blue-700">נוצרה משימה</span>

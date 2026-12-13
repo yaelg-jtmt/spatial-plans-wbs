@@ -3,13 +3,14 @@ import ImplAlerts from "../components/ImplAlerts.jsx";
 import ImplTasks from "../components/ImplTasks.jsx";
 import { loadImplData, createTaskFromAlert, setAlertStatus, saveTask, isOverdue } from "../lib/implApi.js";
 
-export default function Implementation() {
+export default function Implementation({ workMode }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const reload = () => loadImplData().then(setData).catch((e) => setError(e.message || String(e)));
   useEffect(() => { reload(); }, []);
   const run = (id, fn) => async (...args) => {
+    if (!workMode) return;
     setBusyId(id(...args)); setError(null);
     try { await fn(...args); await reload(); } catch (e) { setError(e.message || String(e)); }
     setBusyId(null);
@@ -24,6 +25,7 @@ export default function Implementation() {
   return (
     <div className="space-y-4">
       <div><h1 className="text-xl font-bold">הטמעת תכניות</h1><div className="text-sm text-slate-500">התראות על שינויים בתב״עות, ומעקב אחר המשימות שנפתחו בעקבותיהן</div></div>
+      {!workMode && <div className="rounded-lg border bg-amber-50 p-2 text-sm text-amber-900">מצב תצוגה: לעריכה יש לעבור למצב עבודה.</div>}
       {error && <div role="alert" className="rounded-lg border border-red-300 bg-red-50 p-3 text-red-800">{error}</div>}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {stat(newAlerts.length, "התראות חדשות")}
@@ -31,9 +33,9 @@ export default function Implementation() {
         {stat(openTasks.length, "משימות פתוחות")}
         {stat(openTasks.filter(isOverdue).length, "משימות באיחור", true)}
       </div>
-      <ImplAlerts alerts={data.alerts} tabas={data.tabas} taskAlertIds={new Set(data.tasks.map((t) => t.alert_id).filter(Boolean))} busyId={busyId}
+      <ImplAlerts readOnly={!workMode} alerts={data.alerts} tabas={data.tabas} taskAlertIds={new Set(data.tasks.map((t) => t.alert_id).filter(Boolean))} busyId={busyId}
         onToTask={run((a) => a.id, createTaskFromAlert)} onClose={run((a) => a.id, (a, note) => setAlertStatus(a, "closed", note))} />
-      <ImplTasks tasks={data.tasks} busyId={busyId} onSave={run((t) => t.id, saveTask)} />
+      <ImplTasks readOnly={!workMode} tasks={data.tasks} busyId={busyId} onSave={run((t) => t.id, saveTask)} />
     </div>
   );
 }

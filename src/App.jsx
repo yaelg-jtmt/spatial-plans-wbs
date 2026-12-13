@@ -124,7 +124,7 @@ export default function App() {
         ) : requestedWorkMode && !session ? (
           <Login onLogin={setSession} />
         ) : path === "/impl" ? (
- session ? <Implementation /> : <Login onLogin={setSession} />
+ session ? <Implementation workMode={workMode} /> : <Login onLogin={setSession} />
 ) : path === "/dashboard" ? (
           <Dashboard plans={plans} plan={plan} setPlan={setPlan} />
         ) : path === "/wbs" ? (

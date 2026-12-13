@@ -4,7 +4,7 @@ import { TASK_STATUS, OUTCOME, isOverdue } from "../lib/implApi.js";
 const FIELDS = ["status", "outcome", "track", "consultant_name", "sent_date", "expected_return_date", "due_date", "doc_url", "notes"];
 const norm = (v) => (v === "" || v === undefined ? null : v);
 
-function Row({ task, busy, onSave }) {
+function Row({ task, busy, onSave, readOnly }) {
   const [open, setOpen] = useState(false);
   const [d, setD] = useState({});
   const val = (k) => (k in d ? d[k] : task[k]) ?? "";
@@ -30,9 +30,9 @@ function Row({ task, busy, onSave }) {
             {task.outcome && <span>תוצאה: {OUTCOME[task.outcome]}</span>}
           </div>
         </div>
-        <button type="button" onClick={() => setOpen(!open)} className="rounded-lg border px-3 py-1.5 text-sm">{open ? "סגירה" : "עדכון"}</button>
+        {!readOnly && <button type="button" onClick={() => setOpen(!open)} className="rounded-lg border px-3 py-1.5 text-sm">{open ? "סגירה" : "עדכון"}</button>}
       </div>
-      {open && (
+      {open && !readOnly && (
         <div className="mt-3 grid gap-3 rounded-lg bg-slate-50 p-3 sm:grid-cols-2 lg:grid-cols-3">
           <label className={lbl}>סטטוס
             <select value={val("status")} onChange={set("status")} className={inp}>{Object.entries(TASK_STATUS).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
@@ -57,7 +57,7 @@ function Row({ task, busy, onSave }) {
     </li>
   );
 }
-export default function ImplTasks({ tasks, busyId, onSave }) {
+export default function ImplTasks({ tasks, busyId, onSave, readOnly }) {
   const [all, setAll] = useState(false);
   const list = tasks.filter((t) => all || t.status !== "done");
   return (
@@ -68,7 +68,7 @@ export default function ImplTasks({ tasks, busyId, onSave }) {
         <span className="text-sm text-slate-500">{list.length} משימות</span>
       </div>
       {list.length === 0 && <div className="py-6 text-center text-slate-500">אין משימות להצגה.</div>}
-      <ul className="divide-y">{list.map((t) => <Row key={t.id} task={t} busy={busyId === t.id} onSave={onSave} />)}</ul>
+      <ul className="divide-y">{list.map((t) => <Row key={t.id} task={t} busy={busyId === t.id} onSave={onSave} readOnly={readOnly} />)}</ul>
     </section>
   );
 }
