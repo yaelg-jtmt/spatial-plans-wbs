@@ -157,4 +157,53 @@ else {
   ({ events, gone } = diff(existing, rows));
   const by = {};
   events.forEach(e => { const k = e.change_type + (e.field_name ? ':' + e.field_name : ''); by[k] = (by[k] || 0) + 1; });
-  console.log('change events:', events.length
+  console.log('change events:', events.length, JSON.stringify(by));
+  if (events.length > MAX_CHANGES) throw new Error('Too many changes (' + events.length + ' > ' + MAX_CHANGES + '). Aborting without writing.');
+  events.slice(0, 5).forEach(e => console.log(' sample:', JSON.stringify(e)));
+}
+
+const nameMap = new Map(existing.map(r => [r.pl_number, r.pl_name]));
+rows.forEach(r => nameMap.set(r.pl_number, r.pl_name));
+let linked = new Set();
+if (events.length && canCompare) linked = new Set((await (await sb('impl_links?select=pl_number&link_status=eq.approved', { method: 'GET' })).json()).map(r => r.pl_number));
+const alerts = buildAlerts(events, pl => nameMap.get(pl), linked);
+const autoTasks = alerts.filter(a => a.severity === 'high').length;
+if (events.length) console.log('alerts:', alerts.length, '| auto tasks (high):', autoTasks, '| approved links:', linked.size);
+alerts.slice(0, 5).forEach(a => console.log(' alert:', a.severity, a.title));
+
+if (DRY) { console.log('DRY_RUN: nothing written.'); process.exit(0); }
+
+const REP = { Prefer: 'return=representation' };
+const eventId = new Map();
+for (let i = 0; i < events.length; i += 500) {
+  const saved = await (await sb('impl_change_events', { method: 'POST', headers: REP, body: JSON.stringify(events.slice(i, i + 500)) })).json();
+  saved.forEach(r => eventId.set(evKey(r), r.id));
+}
+if (events.length) console.log('events written:', events.length);
+
+if (alerts.length) {
+  const alertRows = alerts.map(a => ({ kind: a.kind, alert_type: a.alert_type, severity: a.severity, pl_number: a.pl_number, event_id: eventId.get(evKey(a.ev)) || null, title: a.title }));
+  const alertByEvent = new Map();
+  for (let i = 0; i < alertRows.length; i += 500) {
+    const saved = await (await sb('impl_alerts', { method: 'POST', headers: REP, body: JSON.stringify(alertRows.slice(i, i + 500)) })).json();
+    saved.forEach(r => alertByEvent.set(r.event_id, r.id));
+  }
+  console.log('alerts written:', alertRows.length);
+  const taskRows = alertRows.filter(a => a.severity === 'high' && alertByEvent.has(a.event_id))
+    .map(a => ({ alert_id: alertByEvent.get(a.event_id), title: 'לבדוק: ' + a.title, description: 'נוצר אוטומטית מהתראה בחשיבות גבוהה.', track: 'internal', due_date: plusDays(7) }));
+  if (taskRows.length) {
+    await sb('impl_tasks', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(taskRows) });
+    console.log('tasks written:', taskRows.length);
+  }
+}
+
+for (let i = 0; i < rows.length; i += 500) {
+  await sb('impl_tabas?on_conflict=pl_number', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows.slice(i, i + 500)) });
+  console.log('upserted', Math.min(i + 500, rows.length), '/', rows.length);
+}
+for (let i = 0; i < gone.length; i += 500) {
+  await sb('impl_tabas?on_conflict=pl_number', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(gone.slice(i, i + 500)) });
+}
+if (gone.length) console.log('marked missing:', gone.length);
+const c = await sb('impl_tabas?select=pl_number', { method: 'HEAD', headers: { Prefer: 'count=exact' } });
+console.log('rows in impl_tabas:', c.headers.get('content-range'));
