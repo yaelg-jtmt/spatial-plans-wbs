@@ -1,19 +1,25 @@
 name: xplan-pull
 on:
+  schedule:
+    - cron: "0 6 * * 0-4"
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Dry run (compare only, write nothing)"
         type: boolean
         default: true
+concurrency:
+  group: xplan-pull
+  cancel-in-progress: false
 jobs:
   pull:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Pull XPLAN into Supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
         run: node scripts/xplan-pull.mjs
