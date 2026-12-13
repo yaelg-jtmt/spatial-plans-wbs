@@ -11,11 +11,24 @@ const FIELDS_FULL = ['pl_number', 'pl_name', 'station_desc', 'internet_short_sta
 const FIELDS_BASE = FIELDS_FULL.filter(f => f !== 'pl_by_auth_of' && f !== 'quantity_delta_120');
 
 async function xp(params) {
-  const r = await fetch(XPLAN, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ f: 'json', ...params }).toString() });
-  if (!r.ok) throw new Error('XPLAN HTTP ' + r.status);
-  const j = await r.json();
-  if (j.error) throw new Error('XPLAN error ' + JSON.stringify(j.error));
-  return j;
+  const body = new URLSearchParams({ f: 'json', ...params }).toString();
+  const MAX = 5;
+  for (let attempt = 1; attempt <= MAX; attempt++) {
+    let retryable = false, err;
+    try {
+      const r = await fetch(XPLAN, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      if (!r.ok) { retryable = r.status >= 500; err = new Error('XPLAN HTTP ' + r.status); }
+      else {
+        const j = await r.json();
+        if (!j.error) return j;
+        retryable = Number(j.error.code) >= 500;
+        err = new Error('XPLAN error ' + JSON.stringify(j.error));
+      }
+    } catch (e) { retryable = true; err = e; }
+    if (!retryable || attempt === MAX) throw err;
+    console.log('retry', attempt, '/', MAX - 1, '-', String(err.message).slice(0, 80));
+    await new Promise(res => setTimeout(res, 3000 * attempt));
+  }
 }
 
 const day = v => (typeof v === 'number' ? new Date(v).toISOString().slice(0, 10) : null);
