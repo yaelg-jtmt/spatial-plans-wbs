@@ -4,6 +4,7 @@ import Portfolio from "./pages/Portfolio.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Wbs from "./pages/Wbs.jsx";
 import Gantt from "./pages/Gantt.jsx";
+import Implementation from "./pages/Implementation.jsx";
 import Login from "./components/Login.jsx";
 import { supabase } from "./lib/supabase.js";
 import { loadMonitoringEvents } from "./lib/monitoringApi.js";
@@ -103,7 +104,7 @@ export default function App() {
 
             {session && <button type="button" onClick={() => supabase.auth.signOut()} className="rounded-lg border px-3 py-1.5 text-sm">התנתקות</button>}
           <nav className="flex gap-2">
-              {tabs.map(([k, t]) => (
+              {[...tabs, ...(session ? [["/impl", "הטמעה"]] : [])].map(([k, t]) => (
                 <button key={k} onClick={() => go(k)} className={`rounded-xl px-4 py-2 ${path === k ? "bg-blue-600 text-white" : "border bg-white"}`}>{t}</button>
               ))}
             </nav>
@@ -122,7 +123,9 @@ export default function App() {
           <div>בודקת התחברות…</div>
         ) : requestedWorkMode && !session ? (
           <Login onLogin={setSession} />
-        ) : path === "/dashboard" ? (
+        ) : path === "/impl" ? (
+ session ? <Implementation /> : <Login onLogin={setSession} />
+) : path === "/dashboard" ? (
           <Dashboard plans={plans} plan={plan} setPlan={setPlan} />
         ) : path === "/wbs" ? (
           <Wbs plans={plans} plan={plan} setPlan={setPlan} template={template} gantt={gantt} go={go} workMode={workMode} />
