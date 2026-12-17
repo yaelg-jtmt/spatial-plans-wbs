@@ -2597,7 +2597,7 @@ const xpCount = (arr, fn) => { const c = new Map(); arr.forEach(r => { const k =
 let gXp = null, gXpB = null, xpRenderer = null, xpBRenderer = null;
 function xpEnsureLayer() {
   if (gXp) return;
-  map.createPane('xplanPane'); map.getPane('xplanPane').style.zIndex = 350;
+  map.createPane('xplanPane'); map.getPane('xplanPane').style.zIndex = 450;
   map.createPane('xplanBounds'); map.getPane('xplanBounds').style.zIndex = 360;
   xpRenderer = L.canvas({ pane: 'xplanPane', padding: 0.3 }); xpBRenderer = L.canvas({ pane: 'xplanBounds', padding: 0.3 });
   gXp = L.layerGroup().addTo(map); gXpB = L.layerGroup().addTo(map);
@@ -2620,8 +2620,8 @@ function xpDraw(vis) {
   gXp.clearLayers();
   vis.filter(r => r.geom).map(r => ({ r, a: xpArea(r.geom) })).sort((x, y) => y.a - x.a).forEach(({ r }) => {
     const big = xpBig(r), col = xpColor(r.station);
-    const lyr = L.geoJSON(r.geom, { style: () => ({ color: col, weight: big ? 2.5 : 1, dashArray: big ? '2 6' : null, fill: !big, fillColor: col, fillOpacity: 0.28, renderer: xpRenderer, interactive: !big }) });
-    if (!big) lyr.bindTooltip(() => xpTip(r), { sticky: true, direction: 'top' }).bindPopup(() => xpPopup(r));
+    const lyr = L.geoJSON(r.geom, { style: () => ({ color: col, weight: big ? 2.5 : 1, dashArray: big ? '2 6' : null, fill: !big, fillColor: col, fillOpacity: 0.28, renderer: xpRenderer, interactive: true }) });
+    lyr.bindTooltip(() => xpTip(r), { sticky: true, direction: 'top' }).bindPopup(() => xpPopup(r));
     lyr.addTo(gXp);
   });
 }
