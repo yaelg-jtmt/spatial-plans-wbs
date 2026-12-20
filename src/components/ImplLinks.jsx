@@ -315,7 +315,6 @@ export default function ImplLinks({ readOnly = true, onTaskCreated }) {
     onClick={() => openTaskForm(item.link, item, group)}
     className="rounded bg-blue-100 px-3 py-1 text-blue-800"
   >
-  >
     + צור משימת מעקב
   </button>
 )}
