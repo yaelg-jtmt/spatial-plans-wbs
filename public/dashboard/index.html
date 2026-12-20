@@ -1721,6 +1721,7 @@ const tools = el('div', { class: 'map-tools' },
 mapEl.append(tools);
 const emptyBox = el('div', { class: 'empty-map' }, el('div', {}, el('b', { text: 'אין שכבות להצגה' }), el('p', { text: 'טענו שכבות GIS דרך "טעינת שכבות ומצגת" כדי להציג את התכנית במפה.' }), el('button', { class: 'btn primary', type: 'button', onclick: () => openData(), text: 'טעינת שכבות ומצגת' })));
 mapEl.append(emptyBox);
+map.on("click", () => {});
 const canvasR = L.canvas({ padding: 0.3 });
 let gExist = L.layerGroup().addTo(map), gProp = L.layerGroup().addTo(map);
 const ll = xy => { const g = proj4(GIS.ITM_DEF, 'WGS84', xy); return [g[1], g[0]]; };
