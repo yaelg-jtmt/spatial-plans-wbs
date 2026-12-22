@@ -1408,7 +1408,7 @@ dialog{border-radius:2px!important;border:1.5px solid var(--frame)!important}
     let num = pick(p, ['proj_num', 'מס פר', 'מספר פר', 'מס_פר']);
     num = num === '' || num === null || isNaN(+num) || +num === 0 ? null : +num;
     const detail = pick(p, ['פירוט']);
-    let service = pick(p, ['ptype']) || pick(p, ['שירות', 'מהות']) || (detail && String(detail).length < 24 ? detail : '') || pick(p, ['סוג']) || pick(p, ['HIRARCHY', 'היררכ']);
+    let service = pick(p, ['ptype']) || pick(p, ['סוג', 'שירות', 'מהות']) || (detail && String(detail).length < 24 ? detail : '') || pick(p, ['סוג']) || pick(p, ['HIRARCHY', 'היררכ']);
     service = normService(service) || 'אחר';
     const quint = String(pick(p, ['חומש', 'period']) || '').trim();
     const status = String(pick(p, ['סטטוס', 'plan_stat']) || '').trim();
@@ -1722,6 +1722,7 @@ mapEl.append(tools);
 const emptyBox = el('div', { class: 'empty-map' }, el('div', {}, el('b', { text: 'אין שכבות להצגה' }), el('p', { text: 'טענו שכבות GIS דרך "טעינת שכבות ומצגת" כדי להציג את התכנית במפה.' }), el('button', { class: 'btn primary', type: 'button', onclick: () => openData(), text: 'טעינת שכבות ומצגת' })));
 mapEl.append(emptyBox);
 map.on("click", () => {});
+
 const canvasR = L.canvas({ padding: 0.3 });
 let gExist = L.layerGroup().addTo(map), gProp = L.layerGroup().addTo(map);
 const ll = xy => { const g = proj4(GIS.ITM_DEF, 'WGS84', xy); return [g[1], g[0]]; };
@@ -1769,8 +1770,10 @@ function renderMap() {
         ? L.polygon(lls, { color: c, weight: isSel ? 3 : 2, fillOpacity: dim ? .05 : .18, opacity: dim ? .3 : 1 })
         : L.polyline(lls, { color: c, weight: w, dashArray: st.dash || null, opacity: dim ? .3 : 1, lineCap: st.dash && st.dash.startsWith('1 ') ? 'round' : 'butt', lineJoin: 'round', interactive: false });
       vis.addTo(gProp);
-      L.polyline(lls, { color: '#000', opacity: 0, weight: 16 })
-        .on('click', () => selectProject(p.key, { pan: false }))
+L.polyline(lls, { color: '#000', opacity: 0, weight: 16 })
+.on('click', () => {
+  selectProject(p.key, { pan: false });
+})
         .on('mouseover', () => vis.setStyle({ weight: w + 2 }))
         .on('mouseout', () => vis.setStyle({ weight: w }))
         .bindTooltip(() => tipProject(p), { sticky: true, direction: 'top' }).addTo(gProp);
@@ -2596,9 +2599,85 @@ function xpStage(spaces, upTo) {
 }
 const xpCount = (arr, fn) => { const c = new Map(); arr.forEach(r => { const k = fn(r); c.set(k, (c.get(k) || 0) + 1); }); return c; };
 let gXp = null, gXpB = null, xpRenderer = null, xpBRenderer = null;
+/* ===== Project / XPLAN click selector ===== */
+
+let clickMode = 'projects';
+
+function setClickMode(mode) {
+  clickMode = mode === 'xplan' ? 'xplan' : 'projects';
+
+  const pane = map.getPane('xplanPane');
+
+  if (pane) {
+    pane.style.pointerEvents =
+      clickMode === 'projects' ? 'none' : 'auto';
+  }
+
+  document.querySelectorAll('[data-click-mode]').forEach(btn => {
+    const active = btn.dataset.clickMode === clickMode;
+
+    btn.style.background = active ? '#2563eb' : '#ffffff';
+    btn.style.color = active ? '#ffffff' : '#1e293b';
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+const clickSelector = L.control({ position: 'topleft' });
+
+clickSelector.onAdd = function () {
+  const box = L.DomUtil.create('div');
+
+  box.style.cssText = `
+    background: white;
+    padding: 8px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0003;
+    display: flex;
+    gap: 6px;
+    direction: rtl;
+  `;
+
+  const options = [
+    ['projects', 'פרויקטים'],
+    ['xplan', 'תב״עות']
+  ];
+
+  options.forEach(([mode, label]) => {
+    const btn = document.createElement('button');
+
+    btn.type = 'button';
+    btn.textContent = label;
+    btn.dataset.clickMode = mode;
+
+    btn.style.cssText = `
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+    `;
+
+    btn.addEventListener('click', () => {
+      setClickMode(mode);
+    });
+
+    box.appendChild(btn);
+  });
+
+  L.DomEvent.disableClickPropagation(box);
+  L.DomEvent.disableScrollPropagation(box);
+
+  return box;
+};
+clickSelector.addTo(map);
+setClickMode('projects');
+
+/* ===== End click selector ===== */
 function xpEnsureLayer() {
   if (gXp) return;
   map.createPane('xplanPane'); map.getPane('xplanPane').style.zIndex = 450;
+  map.getPane('xplanPane').style.pointerEvents =
+  clickMode === 'projects' ? 'none' : 'auto';
   map.createPane('xplanBounds'); map.getPane('xplanBounds').style.zIndex = 360;
   xpRenderer = L.canvas({ pane: 'xplanPane', padding: 0.3 }); xpBRenderer = L.canvas({ pane: 'xplanBounds', padding: 0.3 });
   gXp = L.layerGroup().addTo(map); gXpB = L.layerGroup().addTo(map);
