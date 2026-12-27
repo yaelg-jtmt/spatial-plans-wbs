@@ -2054,6 +2054,155 @@ function renderPanel(force) {
       el('span', { class: 'tag ' + (p.dep === 'תלוי בתכנית' ? 'dep' : 'free'), text: p.dep }),
       p.status !== 'לא צוין' ? el('span', { class: 'tag', text: p.status }) : null));
     if (p.desc) body.append(el('p', { class: 'desc', text: p.desc }));
+
+    // Beit Kerem: linked presentations and street sections
+    if (p.plan === 'בית הכרם' && S.bkLinks) {
+      const uids = new Set(
+        p.feats.map(f => f.p.project_uid).filter(Boolean)
+      );
+
+      const records = S.bkLinks.projects.filter(
+        r => uids.has(r.project_uid)
+      );
+
+      const sources = Object.fromEntries(
+        (S.bkLinks.sources || []).map(s => [s.id, s])
+      );
+
+      if (records.length) {
+        const box = document.createElement('section');
+        box.className = 'bk-documents';
+
+        const title = document.createElement('h4');
+        title.textContent = '📎 מצגות וחתכים';
+        box.appendChild(title);
+
+        for (const record of records) {
+          const row = document.createElement('div');
+          row.style.marginBottom = '12px';
+
+          const label = document.createElement('strong');
+          label.textContent = record.project_name || record.project_uid;
+          row.appendChild(label);
+
+          const addLink = (sourceId, caption, details) => {
+            const source = sources[sourceId];
+            if (!source || !source.url) return;
+
+            const line = document.createElement('div');
+            const a = document.createElement('a');
+            a.href = source.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = caption;
+            line.appendChild(a);
+
+            if (details.length) {
+              const info = document.createElement('span');
+              info.textContent = ' | ' + details.join(', ') + ' (ממתין לאימות)';
+              line.appendChild(info);
+            }
+
+            row.appendChild(line);
+          };
+
+          if (record.slide_candidates?.length) {
+            addLink(
+              record.presentation_source_id || 'bk-project-cards',
+              'פתיחת מצגת הפרויקטים',
+              record.slide_candidates.map(n => 'שקופית ' + n)
+            );
+          }
+
+          if (record.section_candidates?.length) {
+            addLink(
+              'bk-sections',
+              'פתיחת מצגת החתכים',
+              record.section_candidates.map(c => 'חתך ' + c)
+            );
+          }
+
+          box.appendChild(row);
+        }
+
+        body.appendChild(box);
+      }
+    }
+
+
+    // Beit Kerem: street section previews
+    if (p.plan === 'בית הכרם' && S.bkLinks && S.bkSections) {
+      const uids = new Set(
+        p.feats.map(f => f.p.project_uid).filter(Boolean)
+      );
+
+      const records = S.bkLinks.projects.filter(
+        r => uids.has(r.project_uid)
+      );
+
+      const codes = [...new Set(
+        records.flatMap(r => r.section_candidates || [])
+      )];
+
+      if (codes.length) {
+        const box = document.createElement('section');
+        box.className = 'bk-section-previews';
+
+        const heading = document.createElement('h4');
+        heading.textContent = 'חתכי רחוב';
+        box.appendChild(heading);
+
+        for (const code of codes) {
+          const section = S.bkSections[code];
+          if (!section || !section.image) continue;
+
+          const card = document.createElement('div');
+          card.style.marginBottom = '20px';
+
+          const title = document.createElement('h4');
+          title.textContent = section.title || 'חתך ' + code;
+          card.appendChild(title);
+
+          const state = document.createElement('p');
+          state.textContent =
+            section.state === 'existing' ? 'מצב קיים' :
+            section.state === 'proposed' ? 'מצב מוצע' :
+            'מצב החתך טרם סווג';
+          card.appendChild(state);
+
+          const imageUrl = new URL(
+            '../data/' + section.image.replace('/data/', ''),
+            location.href
+          ).href;
+
+          const link = document.createElement('a');
+          link.href = imageUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.title = 'הגדלת החתך';
+
+          const img = document.createElement('img');
+          img.src = imageUrl;
+          img.alt = title.textContent;
+          img.loading = 'lazy';
+          img.style.width = '100%';
+          img.style.height = 'auto';
+          img.style.objectFit = 'contain';
+
+          link.appendChild(img);
+          card.appendChild(link);
+
+          const note = document.createElement('small');
+          note.textContent = 'שיוך לפרויקט ממתין לאימות';
+          card.appendChild(note);
+
+          box.appendChild(card);
+        }
+
+        body.appendChild(box);
+      }
+    }
+
     presProject(body, p);
       const active = S.decks.filter(deckActive);
       active.forEach(d => { if (!d.docP) loadDeck(d); });
@@ -3247,6 +3396,25 @@ function presStreetBody(body, v) {
     }
     for (const D of decks) S.decks.push({ id: 'repo:' + D.id, name: D.name, plan: D.plan || '', source: 'default', url: new URL('decks/' + D.file, REPO).href });
   };
+
+  // Beit Kerem project document index
+  S.bkLinks = null;
+  try {
+    const response = await fetch(new URL('../data/beitkerem-links.json', location.href));
+    if (response.ok) S.bkLinks = await response.json();
+  } catch (error) {
+    console.warn('Beit Kerem links not loaded', error);
+  }
+
+
+  // Beit Kerem street section images
+  try {
+    const response = await fetch(new URL('../data/sections/beitkerem/sections-index.json', location.href));
+    if (response.ok) S.bkSections = await response.json();
+  } catch (error) {
+    console.warn('Beit Kerem sections not loaded', error);
+  }
+
   await loadRepoContent();
   if (DEFAULT_DECK && DEFAULT_DECK.url) S.decks.push({ ...DEFAULT_DECK, source: 'default' });
   loading.remove();

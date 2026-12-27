@@ -1,0 +1,915 @@
+{
+  "plan": "בית הכרם",
+  "projects": [
+    {
+      "project_uid": "BK-P-001",
+      "project_num": 1,
+      "project_name": "הוספת מעבר חציה רח'  אהרונוב",
+      "project_type": "השלמת מעברי חציה",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-002",
+      "project_num": 2,
+      "project_name": "הוספת מעבר חציה רח' שילר",
+      "project_type": "הוספת מעברי חציה בצומת רחובות מקומיים",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-003",
+      "project_num": 3,
+      "project_name": "הוספת מעבר חציה ברחוב א.מ. ברכיהו",
+      "project_type": "הוספת מעברי חציה בצומת ",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-004",
+      "project_num": 4,
+      "project_name": "הוספת מעבר חציה ",
+      "project_type": "הוספת מעבר חציה בצומת ",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-005",
+      "project_num": 5,
+      "project_name": "הוספת מעבר חציה ברח' הבנאי",
+      "project_type": "הוספת מעבר חציה חסר במפגש הבנאי עם הסוללים",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-006",
+      "project_num": 6,
+      "project_name": "הוספת מעבר חציה ברח' בן נון ",
+      "project_type": "הוספת מעבר חציה ",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-007",
+      "project_num": 7,
+      "project_name": "הוספת מעבר חציה ברחוב הבנאי",
+      "project_type": "הוספת מעבר חציה המשכי לשביל ה\"ר",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-008",
+      "project_num": 8,
+      "project_name": "הוספת מעבר חציה ברח' בית הכרם ",
+      "project_type": "הוספת מעבר חציה במפגש רחוב ושביל",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-009",
+      "project_num": 9,
+      "project_name": "הוספת מעברי חציה בכיכר החלוץ רבי בנימין",
+      "project_type": "השלמת מעברי חציה חסרים בצומת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-010",
+      "project_num": 10,
+      "project_name": "הוספת מעבר חציה ברח' הגיא",
+      "project_type": "הוספת מעבר חציה ברח' הגיא ",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-011",
+      "project_num": 11,
+      "project_name": "הוספת מעבר חציה ברח' הגיא",
+      "project_type": "הוספת מעבר חציה ברח' הגיא",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-012",
+      "project_num": 12,
+      "project_name": "הוספת מעבר חציה ברח' משה קול",
+      "project_type": "הוספת מעבר חציה במפגש רחוב ושביל",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-013",
+      "project_num": 13,
+      "project_name": "הוספת מעבר חציה ברח' הרצל ",
+      "project_type": "הוספת מעבר חציה חסר",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-014",
+      "project_num": null,
+      "project_name": "תחנת אוטובוס להוספה - החלוץ ",
+      "project_type": "הוספת תחנת אוטובוס לשירות בכיוון דרום",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-015",
+      "project_num": null,
+      "project_name": "הוספת תחנת אוטובוס ברחוב בית הכרם",
+      "project_type": "הוספת תחנת אוטובוס לכיוון דרום",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-016",
+      "project_num": null,
+      "project_name": "הוספת תחנת אוטובוס ברחוב הארזים",
+      "project_type": "הוספת תחנת אוטובוס לשירות לכיוון דרום",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-017",
+      "project_num": null,
+      "project_name": "הוספת תחנת אוטובוס ברחוב הארזים",
+      "project_type": "הוספת תחנת אוטובוס לשירות בכיוון דרום",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-018",
+      "project_num": null,
+      "project_name": "מצרני - האקדמיה למוזיקה ",
+      "project_type": "גישור טופוגרפי והנגשה גשר הגיא לגבעת רם",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-019",
+      "project_num": null,
+      "project_name": "שינוי תחנת מפרץ לתחנת נתיב",
+      "project_type": "שינוי חתך רחוב הרצל ",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-P-020",
+      "project_num": null,
+      "project_name": "הוספת מעבר חציה בין תחנת הרק\"ל ליד שרה",
+      "project_type": null,
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-001",
+      "project_num": 1,
+      "project_name": "מיתון תנועה ברחוב הארזים",
+      "project_type": "מיתון תנועה לרכיבה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "section_candidates": [
+        "I"
+      ],
+      "section_match_status": "ממתין לאימות",
+      "presentation_source_id": "bk-project-cards",
+      "slide_candidates": [
+        4
+      ],
+      "slide_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-002",
+      "project_num": 2,
+      "project_name": "שינוי סטריות רחוב הבנאי",
+      "project_type": "שינוי סטריות",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "presentation_source_id": "bk-project-cards",
+      "slide_candidates": [
+        33
+      ],
+      "slide_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-003",
+      "project_num": 3,
+      "project_name": "שינוי סטריות רחוב החלוץ",
+      "project_type": "שינוי סטריות והוספת שביל קונטרה פלואו",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "section_candidates": [
+        "F",
+        "G",
+        "H",
+        "HALUTZ-31"
+      ],
+      "section_match_status": "שיוך ראשוני - ממתין לאימות",
+      "presentation_source_id": "bk-project-cards",
+      "slide_candidates": [
+        29
+      ],
+      "slide_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-004",
+      "project_num": 4,
+      "project_name": "שינוי סטריות רחוב הארזים",
+      "project_type": "שינוי סטריות רחוב הארזים מחד סטרי לדו סטרי",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-005",
+      "project_num": 5,
+      "project_name": "שביל קונטרה פלואו ברחוב החלוץ",
+      "project_type": "הוספת שביל קונטרה פלואו במקטע המרכזי של רחוב החלוץ",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-006",
+      "project_num": 7,
+      "project_name": "קונטרה פלואו במקטע דרומי של רחוב בית הכרם",
+      "project_type": "הוספת שביל קונטרה פלואו לכיוון מזרח בהתאם לשינוי סטריות מקטע בית הכרם הדרומי מחד סטרי לדו סטרי",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "section_candidates": [
+        "E"
+      ],
+      "section_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-007",
+      "project_num": 12,
+      "project_name": "שביל אופניים ברח' ביאליק",
+      "project_type": "הוספת שביל קונטרה פלואו ברחוב ביאליק",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-008",
+      "project_num": 17,
+      "project_name": "שביל אופניים ברחוב ברכיהו (קונטרה פלואו)",
+      "project_type": "הוספת שביל קונטרה פלואו ברחוב ברכיהו",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-009",
+      "project_num": 13,
+      "project_name": "שביל אופניים ברחוב נתן שלם (קונטרה פלואו)",
+      "project_type": "הוספת שביל קונטרה פלואו ברחוב נתן שלום",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-010",
+      "project_num": 14,
+      "project_name": "שביל אופניים ברחוב שמואל שלאין (קונטרה פלואו) ",
+      "project_type": "הוספת שביל אופניים קונטרה פלואו ליצירת רשת רציפה במרכז השכונה",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-011",
+      "project_num": 15,
+      "project_name": "שביל אופניים ברחוב שילר (קונטרה פלואו)",
+      "project_type": "הוספת שביל קונטרה פלואו ליצירת רשת רציפה במרכז השכונה",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-012",
+      "project_num": 16,
+      "project_name": "שביל אופניים ברחוב שילר (קונטרה פלואו)",
+      "project_type": "הוספת שביל קונטרה פלואו ליצירת רשת רציפה לרכיבה במרכז השכונה",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-013",
+      "project_num": 10,
+      "project_name": "שביל אופניים ברחוב הרצל",
+      "project_type": "שינוי חתך רחוב הרצל ושדרוגו באמצעות הוספת שביל אופניים והרחבת מדרכות",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "section_candidates": [
+        "A",
+        "B",
+        "C"
+      ],
+      "section_match_status": "ממתין לאימות",
+      "presentation_source_id": "bk-project-cards",
+      "slide_candidates": [
+        13,
+        14
+      ],
+      "slide_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-014",
+      "project_num": 43,
+      "project_name": "שביל אופניים ברחוב אהרונוב",
+      "project_type": "הוספת שביל אופניים דו סטרי ברחוב אהרונוב",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-015",
+      "project_num": 18,
+      "project_name": "שביל אופניים ברחוב אביזוהר ",
+      "project_type": "הוספת שביל אופניים ברחוב אביזוהר",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "section_candidates": [
+        "V"
+      ],
+      "section_match_status": "ממתין לאימות",
+      "presentation_source_id": "bk-project-cards",
+      "slide_candidates": [
+        16
+      ],
+      "slide_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-016",
+      "project_num": 33,
+      "project_name": "שביל אופניים בן ציון דינור",
+      "project_type": null,
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-018",
+      "project_num": 25,
+      "project_name": "שביל אופניים חיבור רבי בנימין אל וולפסון",
+      "project_type": null,
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-019",
+      "project_num": 27,
+      "project_name": "שביל אופניים בגן השחר",
+      "project_type": "חיבור בית הכרם וגבעת רם",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-020",
+      "project_num": 30,
+      "project_name": "שביל אופניים גן נחמיה",
+      "project_type": null,
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-021",
+      "project_num": 8,
+      "project_name": "ציר תחצ מוצע - רחוב בית הכרם",
+      "project_type": "ציר רציף לכיוון דרום - קו סדיר",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-022",
+      "project_num": 49,
+      "project_name": "ציר תחצ מוצע - הארזים",
+      "project_type": "ציר רציף לכיוון דרום - קו סדיר",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-023",
+      "project_num": 20,
+      "project_name": "הוספת ציר תחצ - החלוץ-אביזוהר",
+      "project_type": "ציר רציף לכיוון דרום - קו סדיר",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-024",
+      "project_num": 21,
+      "project_name": "הוספת ציר תחצ - הבנאי-השחר-רבי בנימין",
+      "project_type": "מיניבוס עירוני",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-025",
+      "project_num": 22,
+      "project_name": "הוספת ציר תחצ חדש הבנאי-שחר-רבי בנימין",
+      "project_type": "מיניבוס עירוני",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-026",
+      "project_num": 23,
+      "project_name": "הוספת ציר תחצ - הבנאי-שחר-רבי בנימין",
+      "project_type": "מיניבוס עירוני",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-027",
+      "project_num": 29,
+      "project_name": "הוספת ציר תחצ - הגיא-קירוי בגין",
+      "project_type": "עבור חיבוריות תח\"צ במיניבוס מבית הכרם לגבעת רם (מוסדות חינוך ומוקדים) - שירות מקומי\n",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-028",
+      "project_num": 51,
+      "project_name": "חיבור מוטורי חדש - תרצה/מגדים",
+      "project_type": null,
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "presentation_source_id": "bk-project-cards",
+      "slide_candidates": [
+        37
+      ],
+      "slide_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-029",
+      "project_num": 28,
+      "project_name": "הוספת חיבור מוטורי בין רחוב הגיא לקירוי בגין",
+      "project_type": "חיבור בין גבעת רם לבית הכרם",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-030",
+      "project_num": 35,
+      "project_name": "חיבור מוטורי משכן שילה-יוחאי בן נון",
+      "project_type": "יצירת צומת וחיבור מנועי",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "presentation_source_id": "bk-project-cards",
+      "slide_candidates": [
+        38
+      ],
+      "slide_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-031",
+      "project_num": 46,
+      "project_name": "חיבור מוטורי רחל המשוררת-דגניה",
+      "project_type": "הקלה על נפחים שיתחלקו גם לכיוון צומת האפט ",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-032",
+      "project_num": 51,
+      "project_name": "חיבור רגלי דגניה הרצלבין דגניה 7-9",
+      "project_type": "שביל הליכה רציף אל תחנת רק\"ל",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-033",
+      "project_num": 52,
+      "project_name": "חיבור רגלי דגניה הרצל בין דגניה 5-7",
+      "project_type": "שביל הליכה רציף אל תחנת רק\"ל",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-034",
+      "project_num": 54,
+      "project_name": "חיבור רגלי הסוללים הבנאי",
+      "project_type": null,
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-035",
+      "project_num": 56,
+      "project_name": "הנגשת חיבור רגלי הבנאי גינת הסוללים",
+      "project_type": "שיפור והנגשת גישה מהבנאי לגינת הסוללים\n",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-036",
+      "project_num": 31,
+      "project_name": "הנגשת גשר הגיא אל גבעת רם (תחנת רק\"ל)",
+      "project_type": "חיבור בית הכרם וגבעת רם",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-037",
+      "project_num": 57,
+      "project_name": "הנגשת רחוב השחר אל גשר קיים",
+      "project_type": "חיבור בית הכרם וגבעת רם",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-038",
+      "project_num": 32,
+      "project_name": "מצרני - גשר שריבויים",
+      "project_type": "גישור טופוגרפי חיבור בית הכרם-גבעת רם",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-039",
+      "project_num": 55,
+      "project_name": "שביל הליכה הסוללים",
+      "project_type": null,
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-040",
+      "project_num": 24,
+      "project_name": "שביל הליכה וולפסון שחר",
+      "project_type": null,
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-041",
+      "project_num": 44,
+      "project_name": "שביל אופניים בין משכן שילה לשביל יורם ורונה קרן",
+      "project_type": "הוספת שביל אופניים לצד שביל הליכה קיים",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-042",
+      "project_num": 45,
+      "project_name": "שביל אופנייםבפארק (גן השבשבת)",
+      "project_type": null,
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-043",
+      "project_num": 34,
+      "project_name": "מיתון תנועה ברחוב משכן שילה",
+      "project_type": "מיתון תנועה לרכיבה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "section_candidates": [
+        "P"
+      ],
+      "section_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-044",
+      "project_num": 38,
+      "project_name": "מיתון תנועה ברחוב משה קול",
+      "project_type": "מיתון תנועה לרכיבה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-045",
+      "project_num": 36,
+      "project_name": "מיתון תנועה ברחוב האלוף יוחאי בן נון",
+      "project_type": "מיתון תנועה לרכיבה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-046",
+      "project_num": 37,
+      "project_name": "מיתון תנועה ברחוב יעקב שרייבום",
+      "project_type": "תנועה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-047",
+      "project_num": 42,
+      "project_name": "מיתון תנועה ברחוב יעקב סלומון",
+      "project_type": "מיתון תנועה לרכיבה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-048",
+      "project_num": 41,
+      "project_name": "מיתון תנועה ברחוב אביזוהר",
+      "project_type": "מיתון תנועה לרכיבה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-049",
+      "project_num": 40,
+      "project_name": "מיתון תנועה הסוללים",
+      "project_type": "מיתון תנועה לרכיבה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-050",
+      "project_num": 39,
+      "project_name": "מיתון תנועה ברחוב המייסדים",
+      "project_type": "תנועה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-051",
+      "project_num": 47,
+      "project_name": "מיתון תנועה ברחוב דגניה ",
+      "project_type": "מיתון תנועה לרכיבה משולבת",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-052",
+      "project_num": 48,
+      "project_name": "מיתון תנועה ברחוב רחל המשוררת",
+      "project_type": "תנועה משולבת במיתון תנועה",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-053",
+      "project_num": 53,
+      "project_name": "שביל הליכה תומר-הארזים",
+      "project_type": "שדרוג שביל קיים בין רחוב התומר לרחוב הארזים",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-054",
+      "project_num": 9,
+      "project_name": "שביל אופניים קונטרה פלואו ברחוב בית הכרם (צפון)",
+      "project_type": "הוספת שביל קונטרה פלואו לכיוון צפון/מזרח במקטע חד סטרי לכיוון דרום/מערב ברחוב בית הכרם",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק",
+      "section_candidates": [
+        "D"
+      ],
+      "section_match_status": "ממתין לאימות"
+    },
+    {
+      "project_uid": "BK-L-055",
+      "project_num": 6,
+      "project_name": "כיכר דניה - שינוי סטריות מקטע דרומי רחוב בית הכרם",
+      "project_type": "שדרוג מרחב כיכר דניה",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    },
+    {
+      "project_uid": "BK-L-056",
+      "project_num": 11,
+      "project_name": "תחנת רקל יפה נוף - ביטול גדרות בין תחנת מערבית ליד שרה",
+      "project_type": "שדרוג רחוב הרצל, נוחות ובטיחות מעבר בין אמצעים",
+      "presentation_url": "",
+      "slide_number": null,
+      "section_code": "",
+      "section_url": "",
+      "approval_status": "לא נבדק"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bk-project-cards",
+      "type": "presentation",
+      "name": "בית הכרם - כרטיסיות פרויקטים - דצמבר 2026",
+      "url": "https://jtmt.sharepoint.com/sites/JTMT-To-External/_layouts/15/Doc.aspx?sourcedoc=%7BE2D3D4FF-834E-4C03-8E96-F4E7EB4FAF63%7D",
+      "status": "טיוטה"
+    },
+    {
+      "id": "bk-sections",
+      "type": "sections",
+      "name": "בית הכרם - חתכי רחוב - 30.8.26",
+      "url": "https://jtmt.sharepoint.com/sites/JTMT-To-External/_layouts/15/Doc.aspx?sourcedoc=%7BEBCA30F3-39EB-4EC2-9614-3F1C7C499F27%7D",
+      "status": "לא נבדק"
+    }
+  ]
+}

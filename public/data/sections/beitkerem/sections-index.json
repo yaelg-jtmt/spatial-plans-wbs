@@ -1,0 +1,140 @@
+{
+  "A": {
+    "title": "חתך A | הרצל דרום (זיו)",
+    "street": "הרצל",
+    "segment": "דרום - זיו",
+    "state": "proposed",
+    "image": "/data/sections/beitkerem/cropped/A-original.png",
+    "status": "תמונה אומתה"
+  },
+  "B": {
+    "title": "חתך B | הרצל מרכז (דניה)",
+    "street": "הרצל",
+    "segment": "מרכז - דניה",
+    "state": "proposed",
+    "image": "/data/sections/beitkerem/cropped/B-proposed.png",
+    "status": "תמונה אומתה"
+  },
+  "C": {
+    "image": "/data/sections/beitkerem/auto-cropped/C.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-04.png"
+  },
+  "D": {
+    "image": "/data/sections/beitkerem/auto-cropped/D.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-05.png"
+  },
+  "E": {
+    "image": "/data/sections/beitkerem/auto-cropped/E.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-06.png"
+  },
+  "F": {
+    "image": "/data/sections/beitkerem/auto-cropped/F.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-07.png"
+  },
+  "G": {
+    "image": "/data/sections/beitkerem/auto-cropped/G.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-08.png"
+  },
+  "H": {
+    "image": "/data/sections/beitkerem/auto-cropped/H.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-09.png"
+  },
+  "I": {
+    "image": "/data/sections/beitkerem/auto-cropped/I.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-10.png"
+  },
+  "J": {
+    "image": "/data/sections/beitkerem/auto-cropped/J.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-11.png"
+  },
+  "K": {
+    "image": "/data/sections/beitkerem/auto-cropped/K.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-12.png"
+  },
+  "L": {
+    "image": "/data/sections/beitkerem/auto-cropped/L.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-13.png"
+  },
+  "M": {
+    "image": "/data/sections/beitkerem/auto-cropped/M.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-14.png"
+  },
+  "N": {
+    "image": "/data/sections/beitkerem/auto-cropped/N.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-15.png"
+  },
+  "O": {
+    "image": "/data/sections/beitkerem/auto-cropped/O.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-16.png"
+  },
+  "P": {
+    "image": "/data/sections/beitkerem/auto-cropped/P.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-17.png"
+  },
+  "Q": {
+    "image": "/data/sections/beitkerem/auto-cropped/Q.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-18.png"
+  },
+  "R": {
+    "image": "/data/sections/beitkerem/auto-cropped/R.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-19.png"
+  },
+  "S": {
+    "image": "/data/sections/beitkerem/auto-cropped/S.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-20.png"
+  },
+  "T": {
+    "image": "/data/sections/beitkerem/auto-cropped/T.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-21.png"
+  },
+  "U": {
+    "image": "/data/sections/beitkerem/auto-cropped/U.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-22.png"
+  },
+  "V": {
+    "image": "/data/sections/beitkerem/auto-cropped/V.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-23.png"
+  },
+  "W": {
+    "image": "/data/sections/beitkerem/auto-cropped/W.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-24.png"
+  },
+  "X": {
+    "image": "/data/sections/beitkerem/auto-cropped/X.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-25.png"
+  },
+  "Y": {
+    "image": "/data/sections/beitkerem/auto-cropped/Y.png",
+    "status": "חיתוך אוטומטי - דורש בדיקה",
+    "original_image": "/data/sections/beitkerem/section-26.png"
+  },
+  "HALUTZ-31": {
+    "title": "רחוב החלוץ | חתכי מצב קיים ומוצע",
+    "street": "החלוץ",
+    "state": "mixed",
+    "image": "/data/sections/beitkerem/existing/slide-31.png",
+    "status": "שקופית מלאה - ממתין לחילוץ חתכים"
+  }
+}

@@ -33,6 +33,22 @@
       "state": "proposed",
       "file": "oranim.line.geojson",
       "count": 77
+    },
+    {
+      "id": "beitkerem-point",
+      "name": "בית הכרם – נקודות",
+      "plan": "בית הכרם",
+      "state": "proposed",
+      "file": "beitkerem.point.geojson",
+      "count": 20
+    },
+    {
+      "id": "beitkerem-line",
+      "name": "בית הכרם – קווים",
+      "plan": "בית הכרם",
+      "state": "proposed",
+      "file": "beitkerem.line.geojson",
+      "count": 55
     }
   ],
   "decks": []
