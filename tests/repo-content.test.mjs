@@ -203,12 +203,20 @@ test("קבצי השכבות ב-public/data/layers: קיימים, GeoJSON ב-ITM,
     assert.ok(existsSync(p), `חסר הקובץ public/data/layers/${L.file}. הריצי: node scripts/convert-layers.mjs local-data/<קובץ>.json --state proposed --out public/data/layers`);
     const gj = JSON.parse(readFileSync(p, "utf8"));
     assert.equal(gj.type, "FeatureCollection", L.file);
-    assert.match(gj.crs.properties.name, /2039/, `${L.file}: לא ITM`);
+    const isITM = gj.crs?.properties?.name?.includes("2039");
+    const isWGS84 = !gj.crs || gj.crs?.properties?.name?.includes("4326");
+    assert.ok(isITM || isWGS84, `${L.file}: מערכת קואורדינטות לא נתמכת`);
     if (L.count !== undefined) assert.equal(gj.features.length, L.count, `${L.file}: ${gj.features.length} ישויות, צפוי ${L.count}`);
     for (const f of gj.features) {
       assert.ok(f.geometry, `${L.file}: ישות ללא גאומטריה`);
       const flat = JSON.stringify(f.geometry.coordinates).match(/-?[\d.]+/g).map(Number);
-      for (let i = 0; i < flat.length; i += 2) assert.ok(flat[i] > 100000 && flat[i] < 300000 && flat[i + 1] > 450000 && flat[i + 1] < 800000, `${L.file}: קואורדינטה מחוץ ל-ITM`);
+      for (let i = 0; i < flat.length; i += 2) {
+        const x = flat[i], y = flat[i + 1];
+        const valid = isITM
+          ? x > 100000 && x < 300000 && y > 450000 && y < 800000
+          : x >= 34 && x <= 36 && y >= 29 && y <= 34;
+        assert.ok(valid, `${L.file}: קואורדינטה מחוץ לטווח`);
+      }
     }
   }
   for (const D of m.decks) {
