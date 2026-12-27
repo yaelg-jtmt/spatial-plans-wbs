@@ -3326,6 +3326,7 @@ function sxBlock(body, p) {
   draw();
 }
 function presProject(body, p) {
+  if (!['ארמון הנציב', 'גילה'].includes(p.plan)) return;
   try { sxBlock(body, p); } catch (e) { console.error('sections', e); }
   if (p.code && PRES.gila) { presGila(body, p); return; }
   const entries = p.num !== null ? (PRES.pmap[String(p.num)] || []) : [], sk = presProjectStreetKey(p);
